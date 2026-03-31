@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Farmers Online Market</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --color-green: #1B4332;
+            --color-light-green: #2D6A4F;
+            --color-soft-green: #D8F3DC;
+            --color-amber: #F59E0B;
+            --color-offwhite: #FEFCE8;
+            --color-brown: #78350F;
+            --color-white: #FFFFFF;
+            --color-gray: #6B7280;
+            --color-light-gray: #F3F4F6;
+            --color-border: #E5E7EB;
+            --color-error: #EF4444;
+            --color-success: #10B981;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: all 0.3s ease;
+            --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: var(--font-body); 
+            background-color: var(--color-offwhite);
+            color: var(--color-green);
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+
+        /* Navigation */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(254, 252, 232, 0.95); backdrop-filter: blur(12px);
+            padding: 1rem 4%; z-index: 1000; box-shadow: var(--shadow-sm);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700;
+            color: var(--color-green); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .logo-icon { color: var(--color-amber); font-size: 1.8rem; }
+        .nav-actions { display: flex; align-items: center; gap: 1rem; }
+        .btn-outline {
+            background: transparent; color: var(--color-green);
+            border: 2px solid var(--color-green); padding: 0.5rem 1.2rem;
+            border-radius: 50px; font-weight: 600; transition: var(--transition);
+        }
+        .btn-outline:hover { background: var(--color-green); color: var(--color-white); }
+
+        /* Profile Layout */
+        .profile-container {
+            max-width: 1100px; margin: 7rem auto 4rem; padding: 0 2rem;
+            display: grid; grid-template-columns: 300px 1fr; gap: 2.5rem;
+        }
+
+        /* Sidebar */
+        .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+        
+        .card {
+            background: var(--color-white); border-radius: 20px;
+            padding: 2rem; box-shadow: var(--shadow-sm); border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .profile-summary { text-align: center; }
+        .avatar-container {
+            position: relative; width: 110px; height: 110px; margin: 0 auto 1.2rem;
+        }
+        .avatar {
+            width: 100%; height: 100%; border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-light-green), var(--color-green));
+            color: var(--color-white); display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; font-family: var(--font-heading); box-shadow: var(--shadow-md);
+        }
+        .camera-btn {
+            position: absolute; bottom: 0; right: 0; width: 34px; height: 34px;
+            background-color: var(--color-amber); color: var(--color-white);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            border: 3px solid var(--color-white); transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4); font-size: 0.9rem;
+        }
+        .camera-btn:hover { background-color: var(--color-brown); transform: scale(1.1); }
+        
+        .profile-name { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.2rem; }
+        .profile-role { color: var(--color-amber); font-weight: 600; font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;
+            border-top: 1px solid var(--color-border); padding-top: 1.5rem;
+        }
+        .stat-item { text-align: center; }
+        .stat-value { font-weight: 700; font-size: 1.2rem; color: var(--color-green); }
+        .stat-label { font-size: 0.75rem; color: var(--color-gray); text-transform: uppercase; font-weight: 600; }
+
+        .nav-menu { padding: 1.5rem; background: var(--color-white); border-radius: 20px; box-shadow: var(--shadow-sm); }
+        .nav-item { margin-bottom: 0.5rem; }
+        .nav-item:last-child { margin-bottom: 0; margin-top: 1rem; border-top: 1px solid var(--color-border); padding-top: 1rem; }
+        .nav-link {
+            display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem;
+            border-radius: 10px; font-weight: 500; color: var(--color-gray);
+        }
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--color-soft-green); color: var(--color-green); font-weight: 600;
+        }
+        .nav-item:last-child .nav-link { color: var(--color-error); }
+        .nav-item:last-child .nav-link:hover { background-color: #FEE2E2; }
+
+        /* Main Content */
+        .main-content { display: flex; flex-direction: column; gap: 2rem; }
+
+        .section-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+        }
+        .section-title { font-family: var(--font-heading); font-size: 1.6rem; color: var(--color-green); }
+        
+        .btn {
+            padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+            display: inline-flex; align-items: center; gap: 0.5rem; transition: var(--transition);
+        }
+        .btn-green { background-color: var(--color-green); color: var(--color-white); }
+        .btn-green:hover { background-color: var(--color-light-green); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(27, 67, 50, 0.2); }
+        .btn-outline-gray { background: transparent; border: 1px solid var(--color-border); color: var(--color-gray); }
+        .btn-outline-gray:hover { background: var(--color-light-gray); color: var(--color-green); }
+
+        .action-btns { display: none; gap: 0.8rem; } /* Hidden by default */
+
+        .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+        .info-item { position: relative; }
+        .info-label {
+            display: block; font-size: 0.8rem; color: var(--color-gray); margin-bottom: 0.4rem;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .info-value-display { font-size: 1.05rem; font-weight: 500; color: var(--color-green); }
+        .info-value-input {
+            width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--color-border);
+            border-radius: 8px; font-family: var(--font-body); font-size: 1rem;
+            color: var(--color-green); outline: none; transition: var(--transition);
+            display: none; /* Hidden by default */
+        }
+        .info-value-input:focus { border-color: var(--color-amber); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1); }
+        
+        .full-width { grid-column: 1 / -1; }
+
+        /* Change Password */
+        .pwd-form { max-width: 500px; }
+        .form-group { margin-bottom: 1.5rem; position: relative; }
+        .form-label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .form-control {
+            width: 100%; padding: 0.7rem 1rem; padding-right: 3rem; border: 1px solid var(--color-border);
+            border-radius: 8px; font-family: var(--font-body); font-size: 1rem;
+            outline: none; transition: var(--transition);
+        }
+        .form-control:focus { border-color: var(--color-amber); }
+        .pwd-toggle {
+            position: absolute; right: 1rem; top: 2.25rem; font-size: 0.9rem;
+            color: var(--color-gray); cursor: pointer; font-weight: 500;
+        }
+        .pwd-toggle:hover { color: var(--color-green); }
+        
+        .strength-meter { margin-top: 0.5rem; display: none; }
+        .strength-bar-bg { height: 6px; background: var(--color-light-gray); border-radius: 3px; overflow: hidden; }
+        .strength-bar { height: 100%; width: 0; transition: all 0.3s ease; border-radius: 3px; }
+        .strength-text { font-size: 0.8rem; color: var(--color-gray); margin-top: 0.3rem; text-align: right; }
+
+        .error-msg { font-size: 0.85rem; color: var(--color-error); margin-top: 0.4rem; display: none; }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 2000;
+            display: flex; flex-direction: column; gap: 1rem;
+        }
+        .toast {
+            min-width: 250px; background: var(--color-white); border-radius: 12px;
+            padding: 1rem 1.5rem; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 1rem;
+            transform: translateX(120%); opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-left: 4px solid var(--color-green);
+        }
+        .toast.show { transform: translateX(0); opacity: 1; }
+        .toast.success { border-left-color: var(--color-success); }
+        .toast.error { border-left-color: var(--color-error); }
+        .toast-icon { font-size: 1.2rem; }
+        .toast-message { font-weight: 600; color: var(--color-green); font-size: 0.95rem; }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .profile-container { grid-template-columns: 1fr; margin-top: 6rem; gap: 1.5rem; }
+            .sidebar { flex-direction: row; flex-wrap: wrap; }
+            .sidebar .card { flex: 1; min-width: 300px; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 500px) {
+            .navbar { padding: 1rem; }
+            .profile-container { padding: 0 1rem; margin-top: 5rem; }
+            .sidebar .card { min-width: 100%; }
+            .toast-container { right: 1rem; left: 1rem; bottom: 1rem; }
+            .toast { min-width: auto; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🌿</span> Farmers Market
+        </a>
+        <div class="nav-actions">
+            <a href="index.html" class="btn-outline">Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="card profile-summary">
+                <div class="avatar-container">
+                    <div class="avatar" id="avatarDisplay">JD</div>
+                    <button class="camera-btn" title="Change Photo">📷</button>
+                </div>
+                <h2 class="profile-name" id="displayName">John Doe</h2>
+                <div class="profile-role">Registered Farmer</div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Listings</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4.9</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">Sales</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <ul>
+                    <li class="nav-item"><a href="#" class="nav-link"><span>📊</span> Dashboard</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link active"><span>👤</span> Profile Details</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><span>🍎</span> My Products</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><span>📦</span> Orders</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"><span>⚙️</span> Settings</a></li>
+                    <li class="nav-item"><a href="login.html" class="nav-link"><span>🚪</span> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Profile Details Card -->
+            <div class="card">
+                <div class="section-header">
+                    <h3 class="section-title">Personal Information</h3>
+                    <button class="btn btn-outline-gray" id="editProfileBtn">✏️ Edit Profile</button>
+                    <div class="action-btns" id="editActionBtns">
+                        <button class="btn btn-outline-gray" id="cancelEditBtn">Cancel</button>
+                        <button class="btn btn-green" id="saveProfileBtn">Save Changes</button>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Full Name</span>
+                        <div class="info-value-display">John Doe</div>
+                        <input type="text" class="info-value-input" value="John Doe" id="inputName">
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Email Address</span>
+                        <div class="info-value-display">john.doe@farmersmarket.example.com</div>
+                        <input type="email" class="info-value-input" value="john.doe@farmersmarket.example.com">
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Phone Number</span>
+                        <div class="info-value-display">+1 (555) 123-4567</div>
+                        <input type="tel" class="info-value-input" value="+1 (555) 123-4567">
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Farm Type</span>
+                        <div class="info-value-display">Organic Vegetables & Dairy</div>
+                        <input type="text" class="info-value-input" value="Organic Vegetables & Dairy">
+                    </div>
+                    <div class="info-item full-width">
+                        <span class="info-label">Farm Address</span>
+                        <div class="info-value-display">123 Green Valley Road, Springfield, IL 62701</div>
+                        <input type="text" class="info-value-input" value="123 Green Valley Road, Springfield, IL 62701">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Card -->
+            <div class="card">
+                <div class="section-header">
+                    <h3 class="section-title">Security Settings</h3>
+                </div>
+
+                <form class="pwd-form" id="pwdForm" onsubmit="event.preventDefault(); updatePassword();">
+                    <div class="form-group">
+                        <label class="form-label">Current Password</label>
+                        <input type="password" class="form-control pwd-input" required>
+                        <span class="pwd-toggle" onclick="togglePwd(this)">Show</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">New Password</label>
+                        <input type="password" class="form-control pwd-input" id="newPwd" required>
+                        <span class="pwd-toggle" onclick="togglePwd(this)">Show</span>
+                        
+                        <div class="strength-meter" id="strengthMeter">
+                            <div class="strength-bar-bg">
+                                <div class="strength-bar" id="strengthBar"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Very Weak</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 2rem;">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" class="form-control pwd-input" id="confirmPwd" required>
+                        <span class="pwd-toggle" onclick="togglePwd(this)">Show</span>
+                        <div class="error-msg" id="pwdMatchError">Passwords do not match.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-green">Update Password</button>
+                </form>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // --- Profile Edit Logic ---
+        const editProfileBtn = document.getElementById('editProfileBtn');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const saveProfileBtn = document.getElementById('saveProfileBtn');
+        const editActionBtns = document.getElementById('editActionBtns');
+        
+        const displays = document.querySelectorAll('.info-value-display');
+        const inputs = document.querySelectorAll('.info-value-input');
+        
+        const displayName = document.getElementById('displayName');
+        const avatarDisplay = document.getElementById('avatarDisplay');
+        const inputName = document.getElementById('inputName');
+
+        function toggleEditMode(isEditing) {
+            if (isEditing) {
+                editProfileBtn.style.display = 'none';
+                editActionBtns.style.display = 'flex';
+                displays.forEach(el => el.style.display = 'none');
+                inputs.forEach(el => {
+                    el.style.display = 'block';
+                    // Re-sync input with current display text if cancel was clicked previously
+                    el.value = el.previousElementSibling.textContent; 
+                });
+                inputs[0].focus();
+            } else {
+                editProfileBtn.style.display = 'inline-flex';
+                editActionBtns.style.display = 'none';
+                displays.forEach(el => el.style.display = 'block');
+                inputs.forEach(el => el.style.display = 'none');
+            }
+        }
+
+        editProfileBtn.addEventListener('click', () => toggleEditMode(true));
+        cancelEditBtn.addEventListener('click', () => toggleEditMode(false));
+        
+        saveProfileBtn.addEventListener('click', () => {
+            // Transfer input values to displays
+            inputs.forEach(input => {
+                input.previousElementSibling.textContent = input.value;
+            });
+            
+            // Update Sidebar Name & Avatar
+            const newName = inputName.value.trim();
+            if(newName) {
+                displayName.textContent = newName;
+                const initials = newName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                avatarDisplay.textContent = initials;
+            }
+
+            toggleEditMode(false);
+            showToast('Profile updated successfully!', 'success');
+        });
+
+        // --- Password Logic ---
+        function togglePwd(btn) {
+            const input = btn.previousElementSibling;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'Hide';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'Show';
+            }
+        }
+
+        const newPwd = document.getElementById('newPwd');
+        const confirmPwd = document.getElementById('confirmPwd');
+        const strengthMeter = document.getElementById('strengthMeter');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        const pwdMatchError = document.getElementById('pwdMatchError');
+
+        // Password Strength calculation
+        newPwd.addEventListener('input', (e) => {
+            const val = e.target.value;
+            if (val.length > 0) {
+                strengthMeter.style.display = 'block';
+            } else {
+                strengthMeter.style.display = 'none';
+            }
+
+            let strength = 0;
+            if (val.length > 5) strength += 1;
+            if (val.length > 7) strength += 1;
+            if (/[A-Z]/.test(val)) strength += 1;
+            if (/[0-9]/.test(val)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(val)) strength += 1;
+
+            if (strength <= 1) {
+                strengthBar.style.width = '20%';
+                strengthBar.style.backgroundColor = '#EF4444'; // Error red
+                strengthText.textContent = 'Weak';
+                strengthText.style.color = '#EF4444';
+            } else if (strength === 2 || strength === 3) {
+                strengthBar.style.width = '60%';
+                strengthBar.style.backgroundColor = '#F59E0B'; // Amber
+                strengthText.textContent = 'Medium';
+                strengthText.style.color = '#F59E0B';
+            } else {
+                strengthBar.style.width = '100%';
+                strengthBar.style.backgroundColor = '#10B981'; // Success green
+                strengthText.textContent = 'Strong';
+                strengthText.style.color = '#10B981';
+            }
+
+            // Check match if confirmPwd already has value
+            if(confirmPwd.value) validateMatch();
+        });
+
+        confirmPwd.addEventListener('input', validateMatch);
+
+        function validateMatch() {
+            if (confirmPwd.value && confirmPwd.value !== newPwd.value) {
+                pwdMatchError.style.display = 'block';
+                confirmPwd.style.borderColor = 'var(--color-error)';
+                return false;
+            } else {
+                pwdMatchError.style.display = 'none';
+                confirmPwd.style.borderColor = 'var(--color-border)';
+                return true;
+            }
+        }
+
+        function updatePassword() {
+            if (!validateMatch()) {
+                showToast('Please ensure passwords match.', 'error');
+                return;
+            }
+            if (newPwd.value.length < 6) {
+                showToast('New password is too weak.', 'error');
+                return;
+            }
+            
+            // Success
+            document.getElementById('pwdForm').reset();
+            strengthMeter.style.display = 'none';
+            confirmPwd.style.borderColor = 'var(--color-border)';
+            showToast('Password updated successfully!', 'success');
+        }
+
+        // --- Toast Logic ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? '✅' : '❌';
+            
+            toast.innerHTML = `
+                <div class="toast-icon">${icon}</div>
+                <div class="toast-message">${message}</div>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // Remove after 3s
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400); // Wait for transition
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

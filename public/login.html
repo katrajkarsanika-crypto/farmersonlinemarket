@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Farmers Online Market</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --color-green: #1B4332;
+            --color-light-green: #2D6A4F;
+            --color-soft-green: #D8F3DC;
+            --color-amber: #F59E0B;
+            --color-offwhite: #FEFCE8;
+            --color-brown: #78350F;
+            --color-white: #FFFFFF;
+            --color-gray: #6B7280;
+            --color-light-gray: #F3F4F6;
+            --color-border: #E5E7EB;
+            --color-error: #EF4444;
+            --color-success: #10B981;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: all 0.3s ease;
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; font-family: var(--font-body); color: var(--color-green); background-color: var(--color-offwhite); }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        /* Navigation */
+        .sticky-nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 1.5rem 2rem; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-weight: 600; font-size: 1rem; color: var(--color-green);
+            background: rgba(254, 252, 232, 0.9); padding: 0.6rem 1.2rem;
+            border-radius: 50px; backdrop-filter: blur(10px);
+        }
+        .back-link:hover { transform: translateX(-5px); background: var(--color-white); box-shadow: var(--shadow-md); }
+
+        /* Layout */
+        .layout { display: flex; min-height: 100vh; }
+        
+        /* Left Panel */
+        .left-panel {
+            flex: 1; background: linear-gradient(135deg, var(--color-light-green) 0%, var(--color-green) 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; padding: 3rem; color: var(--color-white);
+        }
+        
+        .bg-circle {
+            position: absolute; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 70%);
+        }
+        .circle-1 { width: 600px; height: 600px; top: -100px; left: -100px; }
+        .circle-2 { width: 400px; height: 400px; bottom: -50px; right: -50px; }
+
+        .left-panel-content { position: relative; z-index: 2; text-align: center; max-width: 480px; width: 100%; }
+        
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem;
+            margin-bottom: 2rem; backdrop-filter: blur(4px);
+        }
+        .status-dot {
+            width: 8px; height: 8px; background-color: var(--color-success);
+            border-radius: 50%; display: inline-block;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .left-title { font-family: var(--font-heading); font-size: 3rem; margin-bottom: 1rem; line-height: 1.2; }
+        .left-subtitle { font-size: 1.1rem; opacity: 0.9; line-height: 1.6; margin-bottom: 3rem; }
+
+        .stats-panel {
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px; padding: 2rem; backdrop-filter: blur(8px);
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+        }
+        .stat-item { text-align: center; }
+        .stat-value { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--color-amber); margin-bottom: 0.2rem; }
+        .stat-label { font-size: 0.85rem; font-weight: 500; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Right Panel */
+        .right-panel {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            background-color: var(--color-white); padding: 3rem 2rem;
+            position: relative; overflow-y: auto;
+        }
+        .form-container { width: 100%; max-width: 420px; margin: auto; }
+        .form-header { margin-bottom: 2.5rem; text-align: left; }
+        .form-title { font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-green); margin-bottom: 0.5rem; }
+        .form-subtitle { color: var(--color-gray); font-size: 1rem; }
+
+        /* Form Elements */
+        .form-group { margin-bottom: 1.5rem; position: relative; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .form-control {
+            width: 100%; padding: 0.8rem 1.2rem; border: 2px solid var(--color-border);
+            border-radius: 12px; font-family: var(--font-body); font-size: 1rem;
+            transition: var(--transition); background-color: var(--color-white);
+            color: var(--color-green); outline: none;
+        }
+        .form-control:focus { border-color: var(--color-amber); box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1); }
+        
+        .pwd-container { position: relative; }
+        .pwd-toggle {
+            position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: var(--color-gray);
+            cursor: pointer; font-family: var(--font-body); font-weight: 500; font-size: 0.9rem;
+        }
+        .pwd-toggle:hover { color: var(--color-green); }
+
+        .forgot-link {
+            position: absolute; right: 0; top: 0; font-size: 0.85rem; font-weight: 600;
+            color: var(--color-amber);
+        }
+        .forgot-link:hover { color: var(--color-brown); text-decoration: underline; }
+
+        /* Button */
+        .btn-submit {
+            width: 100%; padding: 1rem; background-color: var(--color-green);
+            color: var(--color-white); border: none; border-radius: 12px;
+            font-size: 1.1rem; font-weight: 600; font-family: var(--font-body);
+            cursor: pointer; transition: var(--transition); display: flex;
+            align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem;
+        }
+        .btn-submit:hover { background-color: var(--color-light-green); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(27, 67, 50, 0.2); }
+        .btn-submit:active { transform: translateY(0); }
+
+        .register-prompt { text-align: center; margin-top: 2rem; font-size: 0.95rem; color: var(--color-gray); }
+        .register-prompt a { color: var(--color-amber); font-weight: 600; }
+        .register-prompt a:hover { text-decoration: underline; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .layout { flex-direction: column; }
+            .left-panel { min-height: 450px; padding: 5rem 2rem 3rem; flex: none; }
+            .right-panel { padding-top: 4rem; }
+        }
+        @media (max-width: 576px) {
+            .stats-panel { grid-template-columns: 1fr; gap: 1.5rem; }
+            .left-title { font-size: 2.2rem; }
+            .right-panel { padding: 3rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Nav -->
+    <nav class="sticky-nav">
+        <a href="index.html" class="back-link">
+            <span>←</span> Back to Home
+        </a>
+    </nav>
+
+    <div class="layout">
+        <!-- Left Panel: Trust & Earthy Theme -->
+        <div class="left-panel">
+            <div class="bg-circle circle-1"></div>
+            <div class="bg-circle circle-2"></div>
+            
+            <div class="left-panel-content">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span>1,248 Farmers Online</span>
+                </div>
+                
+                <h1 class="left-title">Welcome Back</h1>
+                <p class="left-subtitle">Access your account to manage your produce, track orders, or connect directly with local farmers.</p>
+
+                <!-- Brand stats panel -->
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <div class="stat-value">5K+</div>
+                        <div class="stat-label">Farmers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">12K+</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">99%</div>
+                        <div class="stat-label">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Login Form -->
+        <div class="right-panel">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Login to Market</h2>
+                    <p class="form-subtitle">Enter your details below to continue.</p>
+                </div>
+
+                <form id="loginForm" onsubmit="event.preventDefault(); window.location.href='index.html';">
+                    <!-- Email / Phone field (Unified) -->
+                    <div class="form-group">
+                        <label class="form-label" for="contact">Email or Phone</label>
+                        <input type="text" id="contact" class="form-control" placeholder="example@mail.com or 1234567890" required>
+                    </div>
+
+                    <!-- Password field with toggle & forgot link -->
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <a href="#" class="forgot-link" onclick="alert('Proceed to forgot password flow...')">Forgot password?</a>
+                        <div class="pwd-container">
+                            <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                            <button type="button" class="pwd-toggle" id="togglePwd" aria-label="Toggle password visibility">Show</button>
+                        </div>
+                    </div>
+
+                    <!-- Login button -->
+                    <button type="submit" class="btn-submit">
+                        Login securely <span>🔒</span>
+                    </button>
+                    
+                    <!-- Register prompt -->
+                    <div class="register-prompt">
+                        Don't have an account yet? <a href="signup.html">Create an account</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Toggle Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pwdInput = document.getElementById('password');
+            const toggleBtn = document.getElementById('togglePwd');
+
+            toggleBtn.addEventListener('click', () => {
+                if (pwdInput.type === 'password') {
+                    pwdInput.type = 'text';
+                    toggleBtn.textContent = 'Hide';
+                } else {
+                    pwdInput.type = 'password';
+                    toggleBtn.textContent = 'Show';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

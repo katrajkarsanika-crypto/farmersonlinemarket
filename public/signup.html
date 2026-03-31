@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Farmers Online Market</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --color-green: #1B4332;
+            --color-light-green: #2D6A4F;
+            --color-soft-green: #D8F3DC;
+            --color-amber: #F59E0B;
+            --color-offwhite: #FEFCE8;
+            --color-brown: #78350F;
+            --color-white: #FFFFFF;
+            --color-gray: #6B7280;
+            --color-light-gray: #F3F4F6;
+            --color-border: #E5E7EB;
+            --color-error: #EF4444;
+            --color-success: #10B981;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: all 0.3s ease;
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; font-family: var(--font-body); color: var(--color-green); background-color: var(--color-offwhite); }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navigation */
+        .sticky-nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            padding: 1.5rem 2rem; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-weight: 600; font-size: 1rem; color: var(--color-green);
+            background: rgba(254, 252, 232, 0.9); padding: 0.6rem 1.2rem;
+            border-radius: 50px; backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        .back-link:hover { transform: translateX(-5px); background: var(--color-white); box-shadow: var(--shadow-md); }
+
+        /* Layout */
+        .layout { display: flex; min-height: 100vh; }
+        
+        /* Left Panel */
+        .left-panel {
+            flex: 1; background: linear-gradient(135deg, var(--color-light-green) 0%, var(--color-green) 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; padding: 3rem; color: var(--color-white);
+        }
+        .left-panel-content { position: relative; z-index: 2; text-align: center; max-width: 400px; }
+        .left-title { font-family: var(--font-heading); font-size: 3rem; margin-bottom: 1.5rem; line-height: 1.2; }
+        .left-subtitle { font-size: 1.1rem; opacity: 0.9; line-height: 1.6; }
+
+        /* Antigravity floating elements */
+        .floating-element { position: absolute; font-size: 3rem; opacity: 0.9; z-index: 1; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2)); }
+        @keyframes float-1 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-30px) rotate(15deg); } }
+        @keyframes float-2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(25px) rotate(-10deg); } }
+        @keyframes float-3 { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-20px) scale(1.1); } }
+        
+        .fl-1 { top: 20%; left: 15%; animation: float-1 7s ease-in-out infinite; font-size: 4rem; }
+        .fl-2 { top: 15%; right: 20%; animation: float-2 6s ease-in-out infinite 1s; font-size: 3.5rem; }
+        .fl-3 { bottom: 25%; left: 20%; animation: float-2 8s ease-in-out infinite 0.5s; font-size: 5rem; }
+        .fl-4 { bottom: 20%; right: 15%; animation: float-1 9s ease-in-out infinite 2s; font-size: 4rem; }
+        .fl-5 { top: 50%; left: 5%; animation: float-3 7.5s ease-in-out infinite 1.5s; font-size: 2.5rem; }
+        .fl-6 { top: 60%; right: 10%; animation: float-1 8.5s ease-in-out infinite 0.5s; font-size: 3rem; }
+
+        .bg-circle {
+            position: absolute; border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        }
+        .circle-1 { width: 600px; height: 600px; top: -100px; left: -100px; animation: float-3 12s infinite; }
+        .circle-2 { width: 400px; height: 400px; bottom: -50px; right: -50px; animation: float-3 10s infinite reverse; }
+
+        /* Right Panel */
+        .right-panel {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            background-color: var(--color-white); padding: 3rem 2rem;
+            position: relative; overflow-y: auto;
+        }
+        .form-container { width: 100%; max-width: 480px; margin: auto; }
+        .form-header { margin-bottom: 2.5rem; }
+        .form-title { font-family: var(--font-heading); font-size: 2.5rem; color: var(--color-green); margin-bottom: 0.5rem; }
+        .form-subtitle { color: var(--color-gray); font-size: 1rem; }
+
+        /* Form Elements */
+        .form-group { margin-bottom: 1.5rem; position: relative; }
+        .form-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        .form-row .form-group { margin-bottom: 0; flex: 1; }
+        
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .form-control {
+            width: 100%; padding: 0.8rem 1.2rem; border: 2px solid var(--color-border);
+            border-radius: 12px; font-family: var(--font-body); font-size: 1rem;
+            transition: var(--transition); background-color: var(--color-white);
+            color: var(--color-green); outline: none;
+        }
+        .form-control:focus { border-color: var(--color-amber); box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1); }
+        .form-control.error-input { border-color: var(--color-error); }
+        .form-control.success-input { border-color: var(--color-success); }
+        
+        .error-message { color: var(--color-error); font-size: 0.85rem; margin-top: 0.4rem; display: none; position: absolute; }
+
+        /* User Type Toggle */
+        .role-toggle {
+            display: flex; background: var(--color-light-gray); border-radius: 12px;
+            padding: 0.4rem; margin-bottom: 2rem; position: relative;
+        }
+        .role-option { flex: 1; text-align: center; position: relative; z-index: 2; }
+        .role-option input { display: none; }
+        .role-label {
+            display: block; padding: 0.8rem; cursor: pointer; font-weight: 600;
+            border-radius: 8px; transition: var(--transition); color: var(--color-gray);
+        }
+        .role-option input:checked + .role-label { color: var(--color-green); }
+        
+        .role-indicator {
+            position: absolute; top: 0.4rem; bottom: 0.4rem; left: 0.4rem;
+            width: calc(50% - 0.4rem); background: var(--color-white);
+            border-radius: 8px; box-shadow: var(--shadow-sm);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 1;
+        }
+        #role-buyer:checked ~ .role-indicator { transform: translateX(0); }
+        #role-farmer:checked ~ .role-indicator { transform: translateX(100%); }
+
+        /* Button */
+        .btn-submit {
+            width: 100%; padding: 1rem; background-color: var(--color-green);
+            color: var(--color-white); border: none; border-radius: 12px;
+            font-size: 1.1rem; font-weight: 600; font-family: var(--font-body);
+            cursor: pointer; transition: var(--transition); display: flex;
+            align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .btn-submit:hover { background-color: var(--color-light-green); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(27, 67, 50, 0.2); }
+        .btn-submit:active { transform: translateY(0); }
+
+        .login-link { text-align: center; margin-top: 1.5rem; font-size: 0.95rem; color: var(--color-gray); }
+        .login-link a { color: var(--color-amber); font-weight: 600; }
+        .login-link a:hover { text-decoration: underline; }
+
+        /* Success Popup */
+        .popup-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(27, 67, 50, 0.8); backdrop-filter: blur(5px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1000;
+        }
+        .popup-overlay.active { opacity: 1; visibility: visible; }
+        .popup-content {
+            background: var(--color-white); padding: 3rem; border-radius: 24px;
+            text-align: center; max-width: 400px; width: 90%;
+            transform: translateY(30px) scale(0.95); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--shadow-lg);
+        }
+        .popup-overlay.active .popup-content { transform: translateY(0) scale(1); }
+        
+        .success-icon {
+            width: 80px; height: 80px; background: var(--color-soft-green);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: var(--color-green); margin: 0 auto 1.5rem;
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s both;
+        }
+        @keyframes scaleIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        
+        .popup-title { font-family: var(--font-heading); font-size: 2rem; color: var(--color-green); margin-bottom: 0.5rem; }
+        .popup-text { color: var(--color-gray); margin-bottom: 2rem; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .layout { flex-direction: column; }
+            .left-panel { min-height: 400px; padding: 4rem 2rem; flex: none; }
+            .floating-element { font-size: 2.5rem; }
+            .right-panel { padding-top: 5rem; }
+        }
+        @media (max-width: 576px) {
+            .form-row { flex-direction: column; gap: 0; }
+            .form-row .form-group { margin-bottom: 1.5rem; }
+            .left-title { font-size: 2.2rem; }
+            .right-panel { padding: 4rem 1.5rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Nav -->
+    <nav class="sticky-nav">
+        <a href="index.html" class="back-link">
+            <span>←</span> Back to Home
+        </a>
+    </nav>
+
+    <div class="layout">
+        <!-- Left Panel: Animated Farm Illustration with Antigravity -->
+        <div class="left-panel">
+            <div class="bg-circle circle-1"></div>
+            <div class="bg-circle circle-2"></div>
+            
+            <!-- Antigravity Elements -->
+            <div class="floating-element fl-1">🌾</div>
+            <div class="floating-element fl-2">🍎</div>
+            <div class="floating-element fl-3">🚜</div>
+            <div class="floating-element fl-4">🥦</div>
+            <div class="floating-element fl-5">🥕</div>
+            <div class="floating-element fl-6">🌻</div>
+
+            <div class="left-panel-content">
+                <h1 class="left-title">Join the Green Movement</h1>
+                <p class="left-subtitle">Experience our seamless "antigravity" sign-up — elevating farmers' livelihoods and bringing fresh food right to your doorstep.</p>
+            </div>
+        </div>
+
+        <!-- Right Panel: Sign Up Form -->
+        <div class="right-panel">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Create Account</h2>
+                    <p class="form-subtitle">Fill in your details to get started.</p>
+                </div>
+
+                <!-- Role Toggle -->
+                <div class="role-toggle">
+                    <div class="role-option">
+                        <input type="radio" name="role" id="role-buyer" checked>
+                        <label for="role-buyer" class="role-label">I'm a Buyer</label>
+                    </div>
+                    <div class="role-option">
+                        <input type="radio" name="role" id="role-farmer">
+                        <label for="role-farmer" class="role-label">I'm a Farmer</label>
+                    </div>
+                    <div class="role-indicator"></div>
+                </div>
+
+                <form id="signupForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="fullname">Full Name</label>
+                        <input type="text" id="fullname" class="form-control" placeholder="John Doe">
+                        <div class="error-message" id="fullname-error">Please enter your full name</div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com">
+                            <div class="error-message" id="email-error">Please enter a valid email address</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="1234567890">
+                            <div class="error-message" id="phone-error">Enter a valid 10-digit phone number</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Min. 8 characters">
+                        <div class="error-message" id="password-error">Password must be at least 8 characters long</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirm_password">Confirm Password</label>
+                        <input type="password" id="confirm_password" class="form-control" placeholder="Repeat your password">
+                        <div class="error-message" id="confirm-error">Passwords do not match</div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        Sign Up Now <span>🌿</span>
+                    </button>
+                    
+                    <div class="login-link">
+                        Already have an account? <a href="login.html">Log in here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="successPopup">
+        <div class="popup-content">
+            <div class="success-icon">✓</div>
+            <h3 class="popup-title">Welcome Aboard!</h3>
+            <p class="popup-text">Your account has been created successfully. You can now start exploring local farms and fresh produce.</p>
+            <a href="index.html" class="btn-submit" style="display: inline-flex; width: auto; padding: 0.8rem 2rem;">Continue to Market</a>
+        </div>
+    </div>
+
+    <!-- Validation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('signupForm');
+            const popup = document.getElementById('successPopup');
+            
+            // Inputs
+            const fullname = document.getElementById('fullname');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm_password');
+            
+            // Validation functions
+            const showError = (input, errorId, show) => {
+                const errorEl = document.getElementById(errorId);
+                if (show) {
+                    input.classList.add('error-input');
+                    input.classList.remove('success-input');
+                    errorEl.style.display = 'block';
+                } else {
+                    input.classList.remove('error-input');
+                    input.classList.add('success-input');
+                    errorEl.style.display = 'none';
+                }
+            };
+
+            const validateFullName = () => {
+                const isValid = fullname.value.trim().length >= 2;
+                showError(fullname, 'fullname-error', !isValid);
+                return isValid;
+            };
+
+            const validateEmail = () => {
+                const re = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+                const isValid = re.test(email.value.trim());
+                showError(email, 'email-error', !isValid);
+                return isValid;
+            };
+
+            const validatePhone = () => {
+                const re = /^\\d{10}$/;
+                const isValid = re.test(phone.value.replace(/\\D/g, ''));
+                showError(phone, 'phone-error', !isValid);
+                return isValid;
+            };
+
+            const validatePassword = () => {
+                const isValid = password.value.length >= 8;
+                showError(password, 'password-error', !isValid);
+                if (confirmPassword.value.length > 0) validateConfirmPassword();
+                return isValid;
+            };
+
+            const validateConfirmPassword = () => {
+                const isValid = confirmPassword.value === password.value && confirmPassword.value.length > 0;
+                showError(confirmPassword, 'confirm-error', !isValid);
+                return isValid;
+            };
+
+            // Real-time validation
+            fullname.addEventListener('input', validateFullName);
+            email.addEventListener('input', validateEmail);
+            phone.addEventListener('input', validatePhone);
+            password.addEventListener('input', validatePassword);
+            confirmPassword.addEventListener('input', validateConfirmPassword);
+
+            // Form Submit
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const isNameValid = validateFullName();
+                const isEmailValid = validateEmail();
+                const isPhoneValid = validatePhone();
+                const isPassValid = validatePassword();
+                const isConfirmValid = validateConfirmPassword();
+                
+                if (isNameValid && isEmailValid && isPhoneValid && isPassValid && isConfirmValid) {
+                    // Show success popup
+                    popup.classList.add('active');
+                } else {
+                    // Trigger input animations or focus on first error if needed
+                    if (!isNameValid) fullname.focus();
+                    else if (!isEmailValid) email.focus();
+                    else if (!isPhoneValid) phone.focus();
+                    else if (!isPassValid) password.focus();
+                    else if (!isConfirmValid) confirmPassword.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

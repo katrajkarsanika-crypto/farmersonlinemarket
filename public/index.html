@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Farmers Online Market - Connect directly with local farmers to buy fresh crops, tools, and more.">
+    <title>Farmers Online Market | Fresh From the Farm</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --color-green: #1B4332;
+            --color-amber: #F59E0B;
+            --color-offwhite: #FEFCE8;
+            --color-brown: #78350F;
+            --color-light-green: #2D6A4F;
+            --color-soft-green: #D8F3DC;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-offwhite);
+            color: var(--color-green);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            color: var(--color-green);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Reusable Components */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3.5rem;
+            color: var(--color-green);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--color-amber);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            gap: 0.5rem;
+            font-family: var(--font-body);
+        }
+
+        .btn-green {
+            background-color: var(--color-green);
+            color: var(--color-offwhite);
+        }
+
+        .btn-green:hover {
+            background-color: var(--color-light-green);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(27, 67, 50, 0.25);
+        }
+
+        .btn-amber {
+            background-color: var(--color-amber);
+            color: var(--color-green);
+        }
+
+        .btn-amber:hover {
+            background-color: #d97706;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-green);
+            border: 2px solid var(--color-green);
+            padding: 0.7rem 1.7rem;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-green);
+            color: var(--color-offwhite);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(27, 67, 50, 0.15);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* 1. Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(254, 252, 232, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 4%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--color-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            color: var(--color-amber);
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--color-amber);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--color-green);
+        }
+
+        @media (max-width: 992px) {
+
+            .nav-links,
+            .nav-actions .btn-outline {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+        }
+
+        /* 2. Hero */
+        .hero {
+            padding: 11rem 0 8rem;
+            background: linear-gradient(135deg, var(--color-soft-green) 0%, rgba(245, 158, 11, 0.15) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--color-green) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--color-green);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--color-green);
+            opacity: 0.85;
+            margin-bottom: 3rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            margin-bottom: 5rem;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-amber);
+            font-family: var(--font-heading);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-brown);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .stats-row {
+                flex-direction: column;
+                gap: 2rem;
+                padding: 2rem;
+            }
+        }
+
+        /* 3. Categories */
+        .categories {
+            background-color: var(--color-offwhite);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(27, 67, 50, 0.06);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-soft-green);
+            z-index: -1;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            border-color: transparent;
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .category-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--color-green);
+        }
+
+        /* 4. Products */
+        .products {
+            background-color: white;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+        }
+
+        .products-header .section-title {
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        .products-header .section-title::after {
+            left: 0;
+            transform: none;
+        }
+
+        .view-all {
+            color: var(--color-amber);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .view-all:hover {
+            gap: 0.8rem;
+            color: var(--color-brown);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--color-offwhite);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            height: 240px;
+            background: linear-gradient(to bottom right, var(--color-soft-green), #e9f5ec);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image {
+            font-size: 5.5rem;
+        }
+
+        .fresh-badge {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            background: var(--color-amber);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4);
+        }
+
+        .product-info {
+            padding: 1.8rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+        }
+
+        .product-farmer {
+            font-size: 0.95rem;
+            color: var(--color-brown);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-green);
+        }
+
+        .btn-add {
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            background: white;
+            border: 1.5px solid var(--color-green);
+            color: var(--color-green);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+
+        .btn-add:hover {
+            background: var(--color-green);
+            color: white;
+        }
+
+        /* 5. Benefits */
+        .benefits {
+            background-color: var(--color-offwhite);
+            position: relative;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .benefit-card:nth-child(odd) {
+            background-color: var(--color-soft-green);
+        }
+
+        .benefit-card:nth-child(even) {
+            background-color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            width: 90px;
+            height: 90px;
+            line-height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 1.8rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .benefit-card:nth-child(even) .benefit-icon {
+            background: var(--color-soft-green);
+            box-shadow: none;
+        }
+
+        .benefit-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-text {
+            color: var(--color-green);
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* 6. Testimonials */
+        .testimonials {
+            background-color: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--color-soft-green);
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            position: relative;
+            border-top: 6px solid var(--color-amber);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 2rem;
+            right: 2.5rem;
+            font-size: 4rem;
+            opacity: 0.15;
+            color: var(--color-green);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .stars {
+            color: var(--color-amber);
+            margin-bottom: 1.2rem;
+            font-size: 1.3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+        .farmer-info {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .farmer-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background-color: var(--color-light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(45, 106, 79, 0.3);
+        }
+
+        .farmer-details h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .farmer-details p {
+            font-size: 0.9rem;
+            color: var(--color-brown);
+        }
+
+        /* 7. CTA Banner */
+        .cta-banner {
+            padding: 7rem 0;
+            background-color: var(--color-green);
+            color: var(--color-offwhite);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(45, 106, 79, 0.8) 0%, var(--color-green) 100%);
+            z-index: 0;
+        }
+
+        .cta-banner::after {
+            content: '🌿';
+            position: absolute;
+            font-size: 24rem;
+            opacity: 0.04;
+            top: -80px;
+            right: -80px;
+            transform: rotate(-15deg);
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: 3.5rem;
+            color: var(--color-offwhite);
+            margin-bottom: 2.5rem;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .cta-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* 8. Footer */
+        .footer {
+            background-color: #112A20;
+            color: rgba(254, 252, 232, 0.8);
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .logo {
+            color: var(--color-offwhite);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .footer-brand p {
+            max-width: 300px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--color-offwhite);
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: var(--color-amber);
+            color: var(--color-green);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            color: var(--color-offwhite);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-heading);
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-amber);
+            transform: translateX(5px);
+        }
+
+        .contact-info li {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            align-items: flex-start;
+            line-height: 1.5;
+        }
+
+        .contact-icon {
+            color: var(--color-amber);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .bottom-bar {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🌿</span>
+                Farmers Online Market
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#farmers">Farmers</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="signup.html" class="btn btn-outline">Sign Up</a>
+                <a href="login.html" class="btn btn-green">Sign In</a>
+                <div class="mobile-toggle">☰</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="badge fade-in">🌿 100% Farm Direct</div>
+            <h1 class="hero-title fade-in stagger-1">Fresh From the Farm,<br>Straight to You</h1>
+            <p class="hero-subtitle fade-in stagger-2">
+                Connect directly with local farmers. Buy fresh crops, tools, and more — no middlemen, ensuring you get
+                the best quality while supporting the agricultural community.
+            </p>
+            <div class="hero-actions fade-in stagger-3">
+                <a href="products.html" class="btn btn-green">Start Shopping</a>
+                <a href="signup.html" class="btn btn-amber">Join as a Farmer</a>
+            </div>
+
+            <div class="stats-row fade-in stagger-4">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Farmers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2,000+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10k+</div>
+                    <div class="stat-label">Happy Buyers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Product Categories -->
+    <section class="categories section-padding" id="categories">
+        <div class="container">
+            <h2 class="section-title fade-in">Browse by Category</h2>
+            <div class="category-grid">
+                <div class="category-card fade-in stagger-1">
+                    <div class="category-icon">🌽</div>
+                    <h3 class="category-title">Grains & Cereals</h3>
+                </div>
+                <div class="category-card fade-in stagger-1">
+                    <div class="category-icon">🥦</div>
+                    <h3 class="category-title">Vegetables</h3>
+                </div>
+                <div class="category-card fade-in stagger-2">
+                    <div class="category-icon">🍎</div>
+                    <h3 class="category-title">Fruits</h3>
+                </div>
+                <div class="category-card fade-in stagger-2">
+                    <div class="category-icon">🥛</div>
+                    <h3 class="category-title">Dairy & Eggs</h3>
+                </div>
+                <div class="category-card fade-in stagger-3">
+                    <div class="category-icon">🌿</div>
+                    <h3 class="category-title">Herbs & Spices</h3>
+                </div>
+                <div class="category-card fade-in stagger-3">
+                    <div class="category-icon">🔧</div>
+                    <h3 class="category-title">Farming Tools</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Featured Products -->
+    <section class="products section-padding" id="products">
+        <div class="container">
+            <div class="products-header fade-in">
+                <h2 class="section-title">Fresh Picks Today</h2>
+                <a href="products.html" class="view-all">View All Products →</a>
+            </div>
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card fade-in stagger-1">
+                    <div class="product-image">🍅</div>
+                    <div class="fresh-badge">Harvested Today</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Organic Vine Tomatoes</h3>
+                        <div class="product-farmer">👨‍🌾 Green Valley Farm</div>
+                        <div class="product-bottom">
+                            <div class="product-price">$4.50 <span
+                                    style="font-size: 0.9rem; font-weight: 400; color: var(--color-brown)">/ lb</span>
+                            </div>
+                            <button class="btn-add">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card fade-in stagger-2">
+                    <div class="product-image">🍯</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Raw Wildflower Honey</h3>
+                        <div class="product-farmer">🐝 Sunny Bee Apiaries</div>
+                        <div class="product-bottom">
+                            <div class="product-price">$12.00 <span
+                                    style="font-size: 0.9rem; font-weight: 400; color: var(--color-brown)">/ jar</span>
+                            </div>
+                            <button class="btn-add">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card fade-in stagger-3">
+                    <div class="product-image">🥔</div>
+                    <div class="fresh-badge">Best Seller</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Russet Potatoes</h3>
+                        <div class="product-farmer">🚜 EarthRoots Farm</div>
+                        <div class="product-bottom">
+                            <div class="product-price">$5.00 <span
+                                    style="font-size: 0.9rem; font-weight: 400; color: var(--color-brown)">/ 5
+                                    lbs</span></div>
+                            <button class="btn-add">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card fade-in stagger-4">
+                    <div class="product-image">🥬</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Fresh Crisp Lettuce</h3>
+                        <div class="product-farmer">👩‍🌾 Morning Dew Gardens</div>
+                        <div class="product-bottom">
+                            <div class="product-price">$2.50 <span
+                                    style="font-size: 0.9rem; font-weight: 400; color: var(--color-brown)">/ head</span>
+                            </div>
+                            <button class="btn-add">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Benefits Section -->
+    <section class="benefits section-padding">
+        <div class="container">
+            <h2 class="section-title fade-in">Why Farmers Online Market?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in stagger-1">
+                    <div class="benefit-icon">✅</div>
+                    <h3 class="benefit-title">Direct from Farmers</h3>
+                    <p class="benefit-text">No middlemen. You buy directly from the people who grow your food.</p>
+                </div>
+                <div class="benefit-card fade-in stagger-2">
+                    <div class="benefit-icon">💰</div>
+                    <h3 class="benefit-title">Best Prices Guaranteed</h3>
+                    <p class="benefit-text">Fair prices for farmers and affordable rates for you.</p>
+                </div>
+                <div class="benefit-card fade-in stagger-3">
+                    <div class="benefit-icon">🚚</div>
+                    <h3 class="benefit-title">Fast Delivery</h3>
+                    <p class="benefit-text">From the soil to your doorstep in the shortest time possible.</p>
+                </div>
+                <div class="benefit-card fade-in stagger-4">
+                    <div class="benefit-icon">🤝</div>
+                    <h3 class="benefit-title">Support Local</h3>
+                    <p class="benefit-text">Every purchase helps sustain local agriculture and communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Farmer Success Stories -->
+    <section class="testimonials section-padding" id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">Farmers Thriving With Us</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-in stagger-1">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="quote-text">"I doubled my income in just 3 months selling directly through this platform!
+                        The community support has been incredible."</p>
+                    <div class="farmer-info">
+                        <div class="farmer-avatar">JD</div>
+                        <div class="farmer-details">
+                            <h4>James Davis</h4>
+                            <p>Vegetable Farmer, Ohio</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in stagger-2">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="quote-text">"As a small fruit orchard, finding buyers was tough. Now, I sell out my entire
+                        harvest within days of listing it here."</p>
+                    <div class="farmer-info">
+                        <div class="farmer-avatar">MT</div>
+                        <div class="farmer-details">
+                            <h4>Maria Torres</h4>
+                            <p>Orchard Owner, California</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in stagger-3">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="quote-text">"The platform is beautifully designed and easy to use. Better profits for us,
+                        and fresher goods for families."</p>
+                    <div class="farmer-info">
+                        <div class="farmer-avatar">RL</div>
+                        <div class="farmer-details">
+                            <h4>Robert Lee</h4>
+                            <p>Dairy Farmer, Wisconsin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CTA Banner -->
+    <section class="cta-banner" id="farmers">
+        <div class="container cta-container fade-in">
+            <h2 class="cta-title">Are You a Farmer? Start Selling Today — It's Free!</h2>
+            <a href="signup.html" class="btn btn-amber" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Create Your
+                Farmer Account →</a>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">🌿</span>
+                        Farmers Market
+                    </a>
+                    <p>Connecting communities directly with local farmers. Fresh produce, sustainable practices, and
+                        fair trade for everyone.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">w</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Shop Products</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#farmers">For Farmers</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Organic Veggies</a></li>
+                        <li><a href="#">Fresh Fruits</a></li>
+                        <li><a href="#">Dairy & Eggs</a></li>
+                        <li><a href="#">Farming Tools</a></li>
+                        <li><a href="#">Seeds</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>123 Harvest Road, Agricultural District, AG 45678</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">📞</span>
+                            <span>+1 (800) 555-FARM</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✉️</span>
+                            <span>hello@farmersonline.market</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bottom-bar">
+                &copy; 2024 Farmers Online Market. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Animations and Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sticky Navbar Setup
+            const navbar = document.getElementById('navbar');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Select all elements with fade-in class
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Mobile toggle (simple implementation)
+            const mobileToggle = document.querySelector('.mobile-toggle');
+
+            mobileToggle.addEventListener('click', () => {
+                alert('Mobile menu navigation toggle');
+            });
+        });
+    </script>
+</body>
+
+</html>
